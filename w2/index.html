@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why the Sky Is Far Away MP3</title>
+<meta name="claude:search" content="An audio player page for a Grade 3 English week, Why the Sky Is Far Away. Learners scan a QR code from their book, open a Part and play the track whose number is printed next to the headphone sign beside each question. Tracks are grouped by book page with question letters, progress ticks, play all and a search by number, like a children's book MP3 site.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6faf7,#0e1712);--card:light-dark(#fff,#16241b);--ink:light-dark(#16261c,#eef6f0);--soft:light-dark(#5c6d62,#a7baae);--line:light-dark(#e3ebe5,#25362c);--brand:#1f8a4c;--sun:#ffb703;--p1:#f08a24;--p2:#2e9e52;--p3:#2f6db5;--p4:#8a5bc6;--p0:#1f8a4c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:170px}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.row.na{opacity:.5}.soon{font-size:11px;padding:1px 7px;border-radius:9px;background:var(--line);color:var(--soft)}
+</style></head><body>
+<style>
+.hero{position:relative;background:#0e3b22 url(img/cover.jpg) center/cover;color:#fff}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,30,16,.15),rgba(6,30,16,.82))}
+.hero .in{position:relative;max-width:980px;margin:0 auto;padding:14px 16px 18px;min-height:250px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:8px;font:800 18px 'Baloo 2',sans-serif}
+.brand i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--sun);color:#3a2a00;font-style:normal}
+.hero .t{margin-top:auto}
+.hero p{margin:0;color:var(--sun);font-weight:800}
+.hero h1{font-size:clamp(40px,9vw,56px)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.stats span{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+.go{margin-top:12px;display:none;align-items:center;gap:8px;background:var(--sun);color:#3a2a00;border:0;border-radius:999px;padding:10px 16px;font-weight:800;min-height:44px;width:max-content}
+</style>
+<header class="hero"><div class="in">
+<div class="brand"><i>&#9835;</i>myView MP3 · Grade 3</div>
+<div class="t"><p>Unit 1 · Week 2</p><h1>Why the Sky Is Far Away</h1><div class="stats" id="stats"></div>
+<button class="go" id="resume">&#9654; Continue: <span id="rtxt"></span></button></div>
+</div></header>
+<style>
+main{max-width:980px;margin:0 auto;padding:12px 14px}
+.bar{position:sticky;top:0;z-index:6;background:var(--bg);padding:8px 0 10px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+.tab{flex:none;display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:6px 12px 6px 6px;font-weight:800;min-height:48px}
+.tab .ring{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:conic-gradient(var(--c) calc(var(--v)*1%),var(--line) 0);position:relative}
+.tab .ring::after{content:attr(data-n);position:absolute;inset:4px;border-radius:50%;background:var(--card);display:grid;place-items:center;color:var(--c)}
+.tab[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--card))}
+.find{display:flex;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:4px 6px 4px 12px}
+.find input{flex:1;border:0;background:none;font-size:16px;font-weight:700;min-height:40px;outline:0}
+.find b{font-size:20px}
+.find button{border:0;background:var(--brand);color:#fff;border-radius:10px;padding:8px 14px;font-weight:800;min-height:40px}
+#msg{min-height:20px;font-size:14px;color:var(--soft);margin:4px 2px 0}
+</style>
+<main>
+<div class="bar"><nav class="tabs" id="tabs" aria-label="Parts"></nav>
+<form class="find" id="find"><b aria-hidden="true">&#127911;</b><input id="q" inputmode="numeric" placeholder="Book number, e.g. 1-06" aria-label="Track number"><button>Play</button></form>
+<div id="msg" aria-live="polite"></div></div>
+<style>
+.ptop{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--c);color:#fff;border-radius:20px;padding:12px;margin:6px 0 14px}
+.ptop img{width:96px;height:96px;border-radius:14px;object-fit:cover;border:3px solid rgba(255,255,255,.6)}
+.ptop small{font-weight:800;opacity:.9}
+.ptop h2{font-size:clamp(24px,5vw,32px)}
+.ptop .pbar{height:8px;background:rgba(255,255,255,.3);border-radius:99px;margin-top:8px;overflow:hidden}
+.ptop .pbar i{display:block;height:100%;background:var(--sun);border-radius:99px}
+.done{background:var(--sun);color:#3a2a00;border-radius:14px;padding:10px 14px;font-weight:800;margin:0 0 12px;display:none}
+.grp{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:0 0 14px;overflow:hidden}
+.gh{display:flex;align-items:center;gap:10px;padding:10px 12px;background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.gh .ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--c);color:#fff;font-size:18px}
+.gh h3{font-size:19px;flex:1}
+.gh .pg{flex:none;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;background:var(--card);border:1.5px solid var(--c);color:var(--c)}
+.gh .all{flex:none;border:0;background:var(--c);color:#fff;border-radius:999px;font-weight:800;padding:6px 12px;min-height:36px;font-size:14px}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-top:1.5px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;min-height:64px}
+.qn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 18px 'Baloo 2',sans-serif;background:color-mix(in srgb,var(--c) 16%,var(--card));color:var(--c);border:2px solid var(--c)}
+.row strong{display:block;font-size:16.5px;line-height:1.25}
+.row em{font-style:normal;font-size:13.5px;color:var(--soft)}
+.id{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:13px;color:#fff;background:var(--c);border-radius:999px;padding:1px 9px 1px 3px;margin-right:6px}
+.id svg{width:16px;height:16px;background:#fff;color:var(--c);border-radius:50%;padding:2px}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:13px;color:var(--soft);font-weight:700;font-variant-numeric:tabular-nums}
+.tick{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);color:transparent;font-size:14px}
+.row.seen .tick{background:var(--c);border-color:var(--c);color:#fff}
+.row.on{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.row.on .qn{background:var(--c);color:#fff}
+.eq{display:none;gap:2px;align-items:flex-end;height:16px}
+.eq i{width:3px;background:var(--c);border-radius:2px;animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+.row.on.play .eq{display:flex}.row.on.play .tick{display:none}
+.lockbox{display:none;padding:10px 12px 14px 68px;border-top:1.5px dashed var(--line);font-weight:700}
+.lockbox.open{display:block}
+.lockbox button{margin:8px 8px 0 0;border:0;border-radius:999px;padding:8px 14px;font-weight:800;min-height:40px}
+.lockbox .y{background:var(--c);color:#fff}.lockbox .n{background:var(--line)}
+.lk{font-size:12px;font-weight:800;color:#a86b00;background:#fff3d4;border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+.note{color:var(--soft);font-size:14px;margin:10px 4px 0}
+</style>
+<div id="view"></div>
+<p class="note">The number next to &#127911; in your Student Book or Workbook is the number of the track. &#128274; tracks have the answers: listen after you finish.</p>
+</main>
+<style>
+.pl{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:4px solid var(--c,var(--brand));box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:10px 14px 14px}
+.pl .in{max-width:980px;margin:0 auto}
+.now{display:flex;align-items:center;gap:10px}
+.now .big{flex:none;display:grid;place-items:center;min-width:56px;height:44px;border-radius:12px;background:var(--c,var(--brand));color:#fff;font:800 18px 'Baloo 2',sans-serif;padding:0 8px}
+.now b{display:block;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.now small{color:var(--soft);font-weight:700}
+.pl input[type=range]{width:100%;accent-color:var(--c,var(--brand));margin:6px 0 0;height:28px}
+.tm{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.ctl{display:flex;align-items:center;justify-content:center;gap:6px}
+.ctl button{border:0;background:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.ctl svg{width:26px;height:26px}
+.ctl #pp{width:60px;height:60px;background:var(--c,var(--brand));color:#fff}
+.ctl #pp svg{width:30px;height:30px}
+.ctl .pill{width:auto;padding:0 12px;height:40px;border-radius:999px;border:2px solid var(--line);font-weight:800}
+.ctl .pill[aria-pressed=true]{border-color:var(--c,var(--brand));color:var(--c,var(--brand))}
+</style>
+<div class="pl" id="pl"><div class="in">
+<div class="now"><span class="big" id="nid">&#9835;</span><span><b id="nt">Choose a track</b><small id="ns">Tap a question or type its number</small></span></div>
+<input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position">
+<div class="tm"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+<div class="ctl">
+<button class="pill" id="sp" aria-label="Speed">1&times;</button>
+<button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+<button id="back" aria-label="Back 5 seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></button>
+<button id="pp" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path id="ppi" d="M8 5v14l11-7z"/></svg></button>
+<button id="fwd" aria-label="Forward 5 seconds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"/></svg></button>
+<button id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+<button class="pill" id="rp" aria-pressed="false" aria-label="Repeat this track">&#8635;</button>
+</div></div></div>
+<audio id="au" preload="metadata"></audio>
+<script src="data.js"></script>
+<script>
+{
+const C={0:'var(--p0)',1:'var(--p1)',2:'var(--p2)',3:'var(--p3)',4:'var(--p4)'};
+const BOOK={SB:'Student Book',WB:'Workbook'};
+const $=i=>document.getElementById(i),au=$('au');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mm=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const HS='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a8 8 0 0 0-8 8v6a2 2 0 0 0 2 2h2v-7H6v-1a6 6 0 0 1 12 0v1h-2v7h2a2 2 0 0 0 2-2v-6a8 8 0 0 0-8-8z"/></svg>';
+const T=DATA.tracks.slice();
+if(DATA.parent)T.unshift({id:'0-00',p:0,g:'For parents',b:'',pg:'',t:'رسالة لأولياء الأمور',s:'Mr. Mohamed · Arabic',l:false,k:'parent',f:DATA.parent.f,d:DATA.parent.d});
+let seen={};try{seen=JSON.parse(localStorage.getItem('seen'+DATA.week)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('seen'+DATA.week,JSON.stringify(seen))}catch(e){}};
+let part=1,idx=-1,speed=1,queue=null,openLock=null;
+const parts=[...DATA.parts.map(p=>p.p),0];
+const total=T.reduce((a,t)=>a+(t.d||0),0);
+$('stats').innerHTML=`<span>${DATA.tracks.length} tracks</span><span>4 parts</span>`+(total?`<span>${Math.round(total/60)} min</span>`:'');
+const letter=(t,i)=>t.k==='sir'&&/^\d$/.test(t.s)?t.s:(t.g==='Grammar'?t.t.replace(/\D+/g,''):String.fromCharCode(65+i));
+function prog(p){const l=T.filter(t=>t.p===p);return[l.filter(t=>seen[t.id]).length,l.length]}
+function tabs(){$('tabs').innerHTML=parts.map(p=>{const[a,b]=prog(p);const lab=p?'Part '+p:'Parents';return `<button class="tab" style="--c:${C[p]};--v:${b?Math.round(a/b*100):0}" aria-pressed="${p===part}" data-p="${p}"><span class="ring" data-n="${p||'♥'}"></span>${lab}</button>`}).join('')}
+function groups(p){const out=[];for(const[i,t]of T.entries()){if(t.p!==p)continue;const key=t.g+'|'+t.b+t.pg;let g=out.find(x=>x.key===key);if(!g){g={key,name:t.g,b:t.b,pg:t.pg,items:[]};out.push(g)}g.items.push(i)}return out}
+function view(){
+  const P=DATA.parts.find(x=>x.p===part),[a,b]=prog(part);
+  let h=P?`<div class="ptop" style="--c:${C[part]}"><img src="img/p${part}.jpg" alt=""><div><small>Part ${part} · ${esc(P.paras)}</small><h2>${esc(P.title)}</h2><small>${a} of ${b} tracks done</small><div class="pbar"><i style="width:${b?a/b*100:0}%"></i></div></div></div>`
+          :`<div class="ptop" style="--c:${C[0]}"><img src="img/cover.jpg" alt=""><div><small>For parents</small><h2 dir="rtl">رسالة لأولياء الأمور</h2><small dir="rtl">مستر محمد يشرح الأسبوع وكيف تساعدون أبناءكم</small></div></div>`;
+  h+=`<div class="done" id="done" style="display:${P&&a===b&&b?'block':'none'}">&#11088; Great job! You listened to every track in Part ${part}.</div>`;
+  for(const g of groups(part)){
+    const ic=g.b==='WB'?'&#9998;':(g.b?'&#128214;':'&#9829;');
+    h+=`<section class="grp" style="--c:${C[part]}"><div class="gh"><span class="ic">${ic}</span><h3>${esc(g.name)}</h3>${g.pg?`<span class="pg">${BOOK[g.b]} p.${g.pg}</span>`:''}${g.items.length>1&&T[g.items[0]].k!=="story"?`<button class="all" data-all="${g.items.join(',')}">&#9654; All</button>`:''}</div>`;
+    g.items.forEach((i,j)=>{const t=T[i];h+=`<button class="row${t.d?'':' na'}${i===idx?' on':''}${i===idx&&!au.paused?' play':''}${seen[t.id]?' seen':''}" data-i="${i}"><span class="qn">${t.p?esc(letter(t,j)):'♥'}</span><span><strong>${t.p?`<span class="id">${HS}${t.id}</span>`:''}${esc(t.t)}${t.l?'<span class="lk">&#128274; answers</span>':''}</strong><em${t.p?'':' dir="rtl"'}>${esc(t.s&&!/^\d$/.test(t.s)?t.s:'')}</em></span><span class="rt"><span class="tick">&#10003;</span><span class="eq"><i></i><i></i><i></i></span>${t.d?mm(t.d):'<span class="soon">soon</span>'}</span></button>`+(t.l?`<div class="lockbox${openLock===i?' open':''}" data-lb="${i}">Did you finish the exercise first?<br><button class="y" data-ok="${i}">Yes, check my answers</button><button class="n" data-no="1">Not yet</button></div>`:'')});
+    h+='</section>';
+  }
+  $('view').innerHTML=h;
+}
+function render(){tabs();view()}
+function go(p){part=p;openLock=null;render();const id=p?'part-'+p:'parents';if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
+function load(i,play){
+  if(i<0||i>=T.length)return;idx=i;const t=T[i];
+  au.src='audio/'+t.f;au.playbackRate=speed;
+  $('pl').style.setProperty('--c',C[t.p]);$('nid').textContent=t.p?t.id:'♥';$('nt').textContent=t.t;
+  $('ns').textContent=t.p?`${t.g}${t.pg?' · '+BOOK[t.b]+' p.'+t.pg:''}`:'Parents';
+  try{localStorage.setItem('last'+DATA.week,t.id)}catch(e){}
+  if(t.p!==part){part=t.p;render();history.replaceState(null,'','#'+(t.p?'part-'+t.p:'parents'))}else view();
+  if(play)au.play().catch(()=>{$('msg').textContent='Tap ▶ to play.'});
+  const r=document.querySelector(`.row[data-i="${i}"]`);r&&r.scrollIntoView({block:'nearest'});
+}
+function ask(i){const t=T[i];if(!t.d){$('msg').textContent='Track '+t.id+' is coming soon.';return}if(t.l&&!seen[t.id]){openLock=i;view();return}queue=null;load(i,true)}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)go(+b.dataset.p)});
+$('view').addEventListener('click',e=>{
+  const all=e.target.closest('[data-all]');if(all){queue=all.dataset.all.split(',').map(Number).filter(i=>!T[i].l&&T[i].d);if(queue.length)load(queue.shift(),true);return}
+  const ok=e.target.closest('[data-ok]');if(ok){openLock=null;queue=null;load(+ok.dataset.ok,true);return}
+  if(e.target.closest('[data-no]')){openLock=null;view();return}
+  const r=e.target.closest('.row');if(!r)return;const i=+r.dataset.i;
+  if(i===idx){au.paused?au.play().catch(()=>{}):au.pause();return}ask(i)});
+$('find').addEventListener('submit',e=>{e.preventDefault();let v=$('q').value.trim().replace(/[^\d]/g,' ').trim().split(/\s+/);
+  if(v.length===1&&v[0].length>=2)v=[v[0][0],v[0].slice(1)];
+  const id=v.length===2?`${+v[0]}-${String(+v[1]).padStart(2,'0')}`:'';const i=T.findIndex(t=>t.id===id);
+  if(i<0){$('msg').textContent='No track with that number. Try like this: 1-06';return}
+  $('msg').textContent='';$('q').value='';ask(i)});
+$('q').addEventListener('input',()=>{$('msg').textContent=''});
+$('pp').onclick=()=>{if(idx<0){ask(T.findIndex(t=>t.p===part));return}au.paused?au.play().catch(()=>{}):au.pause()};
+$('prev').onclick=()=>{if(au.currentTime>3)au.currentTime=0;else load(nx(idx-1,-1),true)};
+const nx=(i,s)=>{while(i>=0&&i<T.length&&!T[i].d)i+=s;return i};$('next').onclick=()=>load(nx(idx+1,1),true);
+$('back').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-5)};
+$('fwd').onclick=()=>{if(au.duration)au.currentTime=Math.min(au.duration,au.currentTime+5)};
+const SP=[1,0.8,0.6,1.2];$('sp').onclick=()=>{speed=SP[(SP.indexOf(speed)+1)%SP.length];au.playbackRate=speed;$('sp').innerHTML=speed+'&times;'};
+$('rp').onclick=()=>{au.loop=!au.loop;$('rp').setAttribute('aria-pressed',au.loop)};
+const icon=()=>{$('ppi').setAttribute('d',au.paused?'M8 5v14l11-7z':'M7 5h4v14H7zm6 0h4v14h-4z');$('pp').setAttribute('aria-label',au.paused?'Play':'Pause');const r=document.querySelector('.row.on');r&&r.classList.toggle('play',!au.paused)};
+au.onplay=icon;au.onpause=icon;
+au.ontimeupdate=()=>{if(au.duration){$('seek').value=au.currentTime/au.duration*1000;$('cur').textContent=mm(au.currentTime);$('dur').textContent=mm(au.duration);
+  if(au.currentTime/au.duration>.85&&idx>=0&&!seen[T[idx].id]){seen[T[idx].id]=1;save();const r=document.querySelector('.row.on');r&&r.classList.add('seen');tabs()}}};
+au.onended=()=>{if(queue&&queue.length){load(queue.shift(),true)}else{queue=null;view()}};
+$('seek').oninput=e=>{if(au.duration)au.currentTime=e.target.value/1000*au.duration};
+let last='';try{last=localStorage.getItem('last'+DATA.week)||''}catch(e){}
+const li=T.findIndex(t=>t.id===last);if(li>=0){$('resume').style.display='flex';$('rtxt').textContent=`${T[li].id} ${T[li].t}`;$('resume').onclick=()=>load(li,true)}
+function fromHash(){const h=location.hash.slice(1),m=h.match(/^part-(\d)$/);part=m?+m[1]:(h==='parents'?0:1);render()}
+addEventListener('hashchange',fromHash);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.code==='Space'){e.preventDefault();$('pp').click()}});
+fromHash();
+}
+</script>
+</body></html>
