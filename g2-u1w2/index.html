@@ -2,11 +2,13 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Maybe Something Beautiful MP3</title>
 <meta name="claude:search" content="An audio player page for a Grade 2 English week built around a story about painting a gray city. Learners scan a QR code from their booklet, open a Part and play the track whose number is printed next to the headphone sign beside each question. Tracks are grouped by book page with progress rings, answer tracks that ask first, play all, speed control and a search by number, like a children's book MP3 site.">
-<link href="https://fonts.googleapis.com/css2?family=Playwrite+GB+J:wght@300;400&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff8ee,#141019);--card:light-dark(#fff,#1f1a26);--ink:light-dark(#22263a,#f3eefb);--soft:light-dark(#646a80,#b4aec2);--line:light-dark(#efe3d3,#332b3f);--sun:#ffc531;--p1:#c4540a;--p2:#1d7a3c;--p3:#1f559e;--p4:#6a3aad;--p5:#0b6e6e;--p0:#c2185b;--hand:"Playwrite GB J",Nunito,system-ui,sans-serif}
+@font-face{font-family:"Sassoon Joined";src:url(fonts/sassoon-joined.woff2) format("woff2");font-display:swap;size-adjust:114%}
+:root{color-scheme:light dark;--bg:light-dark(#fff8ee,#141019);--card:light-dark(#fff,#1f1a26);--ink:light-dark(#22263a,#f3eefb);--soft:light-dark(#646a80,#b4aec2);--line:light-dark(#efe3d3,#332b3f);--sun:#ffc531;--p1:#c4540a;--p2:#1d7a3c;--p3:#1f559e;--p4:#6a3aad;--p5:#0b6e6e;--p0:#c2185b;--hand:"Sassoon Joined",Nunito,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+input,button,select{font-family:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--hand);overflow-x:clip;padding-bottom:180px}
 h1,h2,h3{font-family:var(--hand);font-weight:400;line-height:1.25;margin:0}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
@@ -20,7 +22,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .brand{display:flex;align-items:center;gap:8px;font:600 15px Nunito,sans-serif;background:rgba(20,10,35,.45);backdrop-filter:blur(4px);border-radius:999px;padding:4px 12px 4px 4px;width:max-content}
 .brand i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#3a2a00;font-style:normal}
 .hero .t{margin-top:auto;max-width:70%}
-.hero p{margin:0;color:var(--sun);font-weight:800;letter-spacing:.2px}
+.hero p{margin:0;color:var(--sun);font-weight:800}
 .hero h1{font-size:clamp(30px,6.6vw,50px);text-shadow:0 3px 18px rgba(0,0,0,.35)}
 .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .stats span{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px}
@@ -44,7 +46,7 @@ main{max-width:1000px;margin:0 auto;padding:12px 14px}
 .tab .ring{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:conic-gradient(var(--c) calc(var(--v)*1%),var(--line) 0);position:relative}
 .tab .ring::after{content:attr(data-n);position:absolute;inset:4px;border-radius:50%;background:var(--card);display:grid;place-items:center;color:var(--c);font-weight:800}
 .tab[aria-pressed=true]{border-color:var(--c);background:var(--c);color:#fff}
-.tab{font-family:Nunito,sans-serif}
+.tab{font-family:var(--hand)}
 .tab[aria-pressed=true] .ring::after{background:#fff}
 .find{display:flex;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:4px 6px 4px 12px}
 .find input{flex:1;border:0;background:none;font:700 16px Nunito,sans-serif;min-height:40px;outline:0}
