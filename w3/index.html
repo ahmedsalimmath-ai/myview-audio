@@ -48,7 +48,7 @@ main{max-width:980px;margin:0 auto;padding:12px 14px}
 </style>
 <main>
 <div class="bar"><nav class="tabs" id="tabs" aria-label="Parts"></nav>
-<form class="find" id="find"><b aria-hidden="true">&#127911;</b><input id="q" inputmode="numeric" placeholder="Book number, e.g. 1-06" aria-label="Track number"><button>Play</button></form>
+<form class="find" id="find"><b aria-hidden="true">&#127911;</b><input id="q" inputmode="text" autocapitalize="characters" placeholder="Book number, e.g. 1-06 or LL1-03" aria-label="Track number"><button>Play</button></form>
 <div id="msg" aria-live="polite"></div></div>
 <style>
 .ptop{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--c);color:#fff;border-radius:20px;padding:12px;margin:6px 0 14px}
@@ -175,10 +175,12 @@ $('view').addEventListener('click',e=>{
   if(e.target.closest('[data-no]')){openLock=null;view();return}
   const r=e.target.closest('.row');if(!r)return;const i=+r.dataset.i;
   if(i===idx){au.paused?au.play().catch(()=>{}):au.pause();return}ask(i)});
-$('find').addEventListener('submit',e=>{e.preventDefault();let v=$('q').value.trim().replace(/[^\d]/g,' ').trim().split(/\s+/);
-  if(v.length===1&&v[0].length>=2)v=[v[0][0],v[0].slice(1)];
-  const id=v.length===2?`${+v[0]}-${String(+v[1]).padStart(2,'0')}`:'';const i=T.findIndex(t=>t.id===id);
-  if(i<0){$('msg').textContent='No track with that number. Try like this: 1-06';return}
+$('find').addEventListener('submit',e=>{e.preventDefault();const raw=$('q').value.trim().toUpperCase().replace(/\s+/g,'');let i=-1;
+  const m=raw.match(/^([A-Z]+)(\d?)-?(\d+)$/);
+  if(m){const c=[`${m[1]}${m[2]}-${m[3].padStart(2,'0')}`,`${m[1]}${m[2]}-${+m[3]}`];i=T.findIndex(t=>c.includes(t.id))}
+  else{let v=raw.replace(/[^\d]/g,' ').trim().split(/\s+/);if(v.length===1&&v[0].length>=2)v=[v[0][0],v[0].slice(1)];
+    const id=v.length===2?`${+v[0]}-${String(+v[1]).padStart(2,'0')}`:'';i=T.findIndex(t=>t.id===id)}
+  if(i<0){$('msg').textContent='No track with that number. Try like this: 1-06 or LL1-03';return}
   $('msg').textContent='';$('q').value='';ask(i)});
 $('q').addEventListener('input',()=>{$('msg').textContent=''});
 $('pp').onclick=()=>{if(idx<0){ask(T.findIndex(t=>t.p===part));return}au.paused?au.play().catch(()=>{}):au.pause()};
