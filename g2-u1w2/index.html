@@ -197,9 +197,9 @@ $('view').addEventListener('click',e=>{
   if(e.target.closest('[data-no]')){openLock=null;view();return}
   const r=e.target.closest('.row');if(!r)return;const i=+r.dataset.i;
   if(i===idx){au.paused?au.play().catch(()=>{}):au.pause();return}ask(i)});
-$('find').addEventListener('submit',e=>{e.preventDefault();let v=$('q').value.trim().replace(/[^\d]/g,' ').trim().split(/\s+/);
+$('find').addEventListener('submit',e=>{e.preventDefault();const raw=$('q').value.trim();const ll=/^\s*ll/i.test(raw);let v=raw.replace(/[^\d]/g,' ').trim().split(/\s+/);
   if(v.length===1&&v[0].length>=2)v=[v[0][0],v[0].slice(1)];
-  const id=v.length===2?`${+v[0]}-${String(+v[1]).padStart(2,'0')}`:'';const i=T.findIndex(t=>t.id===id);
+  let id=v.length===2?`${+v[0]}-${String(+v[1]).padStart(2,'0')}`:'';if(ll)id=('LL'+id).replace('LL0-00','LL-00');const i=T.findIndex(t=>t.id===id);
   if(i<0){$('msg').textContent='No track with that number. Try like this: 1-06';return}
   $('msg').textContent='';$('q').value='';ask(i)});
 $('q').addEventListener('input',()=>{$('msg').textContent=''});
